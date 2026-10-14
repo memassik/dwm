@@ -3,7 +3,7 @@
 /* appearance */
 static const unsigned int borderpx  = 1;        /* border pixel of windows */
 static const unsigned int snap      = 32;       /* snap pixel */
-static const unsigned int systraypinning = 0;   /* 0: sloppy systray follows selected monitor, >0: pin systray to monitor X */
+static const unsigned int systraypinning = 1;   /* 0: sloppy systray follows selected monitor, >0: pin systray to monitor X */
 static const unsigned int systrayonleft = 0;    /* 0: systray in the right corner, >0: systray on left of status text */
 static const unsigned int systrayspacing = 2;   /* systray spacing */
 static const int systraypinningfailfirst = 1;   /* 1: if pinning fails, display systray on the first monitor, False: display systray on the last monitor*/
@@ -72,6 +72,12 @@ static char dmenumon[2] = "0"; /* component of dmenucmd, manipulated in spawn() 
 static const char *dmenucmd[] = { "rofi", "-show", "drun", NULL };
 static const char *termcmd[]  = { "alacritty", NULL };
 
+/* Screenshots */
+#define MAIM_SELECT_CMD       "maim --select \"/home/$USER/Pictures/Screenshots/$(date).png\""
+#define MAIM_SELECT_XCLIP_CMD "maim --select | xclip -selection clipboard -t image/png"
+#define MAIM_WHOLE_CMD        "maim \"/home/$USER/Pictures/Screenshots/$(date).png\""
+#define MAIM_WHOLE_XCLIP_CMD  "maim | xclip -selection clipboard -t image/png"
+
 static const Key keys[] = {
 	/* modifier                     key              function        argument */
 	{ MODKEY,                       XK_d,            spawn,          {.v = dmenucmd } },
@@ -81,8 +87,8 @@ static const Key keys[] = {
 	{ MODKEY,                       XK_k,            focusstack,     {.i = -1 } },
 	{ MODKEY,                       XK_i,            incnmaster,     {.i = +1 } },
 	{ MODKEY,                       XK_p,            incnmaster,     {.i = -1 } },
-	{ MODKEY,                       XK_h,            setmfact,       {.f = -0.05} },
-	{ MODKEY,                       XK_l,            setmfact,       {.f = +0.05} },
+	{ MODKEY,                       XK_h,            setmfact,       {.f = -0.025} },
+	{ MODKEY,                       XK_l,            setmfact,       {.f = +0.025} },
 	{ MODKEY|ShiftMask,             XK_Return,       zoom,           {0} },
 	{ MODKEY,                       XK_Tab,          view,           {0} },
 	{ MODKEY|ShiftMask,             XK_q,            killclient,     {0} },
@@ -103,6 +109,11 @@ static const Key keys[] = {
 	{ 0,                            0x1008ff11,      spawn,          SHCMD("pactl set-sink-volume @DEFAULT_SINK@ -5%") },
     /* XKB_KEY_XF86AudioMute */
 	{ 0,                            0x1008ff12,      spawn,          SHCMD("pactl set-sink-mute @DEFAULT_SINK@ toggle") },
+	{ 0,                            0x1008ff12,      spawn,          SHCMD("pactl set-sink-mute @DEFAULT_SINK@ toggle") },
+	{ ShiftMask,                    XK_Print,        spawn,          SHCMD(MAIM_SELECT_CMD) },
+	{ ShiftMask|ControlMask,        XK_Print,        spawn,          SHCMD(MAIM_SELECT_XCLIP_CMD) },
+	{ 0,                            XK_Print,        spawn,          SHCMD(MAIM_WHOLE_CMD) },
+	{ ControlMask,                  XK_Print,        spawn,          SHCMD(MAIM_WHOLE_XCLIP_CMD) },
 	TAGKEYS(                        XK_1,                            0)
 	TAGKEYS(                        XK_2,                            1)
 	TAGKEYS(                        XK_3,                            2)
