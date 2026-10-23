@@ -37,8 +37,9 @@ static const Rule rules[] = {
 	/* class                 instance    title       tags mask     isfloating   monitor */
 	{ "thunderbird-esr",     NULL,       NULL,       1 << 1,       0,           0 },
 	{ "firefox-esr",         NULL,       NULL,       1 << 2,       0,           0 },
-    { "YandexMusic",         NULL,       NULL,       1 << 3,       0,           0 },
-    { "Compass On-premise",  NULL,       NULL,       1 << 0,       0,           1 },
+	{ "YandexMusic",         NULL,       NULL,       1 << 3,       0,           0 },
+	{ "Compass On-premise",  NULL,       NULL,       1 << 0,       0,           1 },
+	{ "net.yuandev.onexray", NULL,       NULL,       1 << 3,       0,           1 },
 };
 
 /* layout(s) */
@@ -103,11 +104,11 @@ static const Key keys[] = {
 	{ MODKEY,                       XK_bracketright, focusmon,       {.i = +1 } },
 	{ MODKEY|ShiftMask,             XK_bracketleft,  tagmon,         {.i = -1 } },
 	{ MODKEY|ShiftMask,             XK_bracketright, tagmon,         {.i = +1 } },
-    /* XKB_KEY_XF86AudioRaiseVolume */
+	/* XKB_KEY_XF86AudioRaiseVolume */
 	{ 0,                            0x1008ff13,      spawn,          SHCMD("pactl set-sink-volume @DEFAULT_SINK@ +5%") },
-    /* XKB_KEY_XF86AudioLowerVolume */
+	/* XKB_KEY_XF86AudioLowerVolume */
 	{ 0,                            0x1008ff11,      spawn,          SHCMD("pactl set-sink-volume @DEFAULT_SINK@ -5%") },
-    /* XKB_KEY_XF86AudioMute */
+	/* XKB_KEY_XF86AudioMute */
 	{ 0,                            0x1008ff12,      spawn,          SHCMD("pactl set-sink-mute @DEFAULT_SINK@ toggle") },
 	{ 0,                            0x1008ff12,      spawn,          SHCMD("pactl set-sink-mute @DEFAULT_SINK@ toggle") },
 	{ ShiftMask,                    XK_Print,        spawn,          SHCMD(MAIM_SELECT_CMD) },
