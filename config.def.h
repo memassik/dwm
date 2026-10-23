@@ -39,7 +39,7 @@ static const Rule rules[] = {
 	{ "firefox-esr",         NULL,       NULL,       1 << 2,       0,           0 },
 	{ "YandexMusic",         NULL,       NULL,       1 << 3,       0,           0 },
 	{ "Compass On-premise",  NULL,       NULL,       1 << 0,       0,           1 },
-	{ "net.yuandev.onexray", NULL,       NULL,       1 << 3,       0,           1 },
+	{ "Net.yuandev.onexray", NULL,       NULL,       1 << 3,       0,           1 },
 };
 
 /* layout(s) */
@@ -100,10 +100,12 @@ static const Key keys[] = {
 	{ MODKEY|ShiftMask,             XK_f,            togglefloating, {0} },
 	{ MODKEY,                       XK_0,            view,           {.ui = ~0 } },
 	{ MODKEY|ShiftMask,             XK_0,            tag,            {.ui = ~0 } },
-	{ MODKEY,                       XK_bracketleft,  focusmon,       {.i = -1 } },
-	{ MODKEY,                       XK_bracketright, focusmon,       {.i = +1 } },
-	{ MODKEY|ShiftMask,             XK_bracketleft,  tagmon,         {.i = -1 } },
-	{ MODKEY|ShiftMask,             XK_bracketright, tagmon,         {.i = +1 } },
+	{ MODKEY|ShiftMask,             XK_bracketleft,  focusmon,       {.i = -1 } },
+	{ MODKEY|ShiftMask,             XK_bracketright, focusmon,       {.i = +1 } },
+	{ MODKEY|ShiftMask|ControlMask, XK_bracketleft,  tagmon,         {.i = -1 } },
+	{ MODKEY|ShiftMask|ControlMask, XK_bracketright, tagmon,         {.i = +1 } },
+	{ MODKEY,                       XK_bracketleft,  rotatetags,     {.i = -1 } },
+	{ MODKEY,                       XK_bracketright, rotatetags,     {.i = +1 } },
 	/* XKB_KEY_XF86AudioRaiseVolume */
 	{ 0,                            0x1008ff13,      spawn,          SHCMD("pactl set-sink-volume @DEFAULT_SINK@ +5%") },
 	/* XKB_KEY_XF86AudioLowerVolume */
